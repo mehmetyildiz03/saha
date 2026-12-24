@@ -1,6 +1,8 @@
 name: Validate and deploy Saha
 
 on:
+  pull_request:
+    branches: [main]
   push:
     branches: [main]
   workflow_dispatch:
@@ -17,6 +19,8 @@ concurrency:
 
 jobs:
   validate:
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -53,6 +57,7 @@ jobs:
           path: ${{ runner.temp }}/saha-screenshots
           if-no-files-found: ignore
   deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: validate
     environment:
       name: github-pages

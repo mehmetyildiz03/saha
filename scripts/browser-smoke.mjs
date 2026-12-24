@@ -122,6 +122,7 @@ try{
     await page.locator('#detailView:not(.hidden) #algorithm').waitFor();
     assert(await page.locator('#critical-actions').isVisible());
     assert(await page.locator('#source').isVisible());
+    assert.equal(await page.locator('#source .source-actions a').first().getAttribute('href'),await page.locator('#officialPage').getAttribute('href'));
     await assertNoOverflow(page,'Detail '+viewport.name);
     await page.screenshot({path:path.join(output,viewport.name+'-detail.png'),fullPage:false});
     await page.locator('[data-action="favorite"]').click();
@@ -156,6 +157,7 @@ try{
         assert(await page.locator('#critical-actions').isVisible());
         assert(await page.locator('#algorithm').isVisible());
         assert(await page.locator('#source').isVisible());
+        assert.equal(await page.locator('#source .source-actions a').first().getAttribute('href'),await page.locator('#officialPage').getAttribute('href'));
         const fidelity=await page.evaluate(id=>{
           const c=CASES.find(x=>x.id===id), text=(el)=>el.textContent.trim(), all=s=>[...document.querySelectorAll('#detailView '+s)];
           const normalize=s=>String(s??'').replace(/\s+/g,' ').trim();
@@ -188,6 +190,7 @@ try{
         assert(await page.locator('.workspace-brand').isVisible());
         assert(await page.locator('#protocol-flow').isVisible());
         assert(await page.locator('#source').isVisible());
+        assert.equal(await page.locator('#source .source-actions a').first().getAttribute('href'),await page.locator('#officialPage').getAttribute('href'));
         const protocolFidelity=await page.evaluate(id=>{const p=PROTOCOLS.find(x=>x.id===id);return document.querySelectorAll('#protocol-flow .protocol-flow-step').length===p.flow.filter(x=>x.type==='step').length&&document.querySelectorAll('#protocol-flow .protocol-decision').length===p.flow.filter(x=>x.type==='decision').length&&document.querySelectorAll('#protocol-flow .protocol-transition').length===p.flow.filter(x=>x.type==='transition').length},protocolId);
         assert(protocolFidelity,protocolId+' flow fidelity');
         const interactive=await verifyInteractiveFlow(page,protocolId+' '+theme+' '+viewport.name);branchCount+=interactive.branches;choiceCount+=interactive.choices;
@@ -210,6 +213,19 @@ try{
     await page.waitForFunction(()=>document.querySelector('#statCases').textContent==='37');
     assert.equal(await page.locator('#caseList [data-open]').count(),37);
     assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+    await page.locator('#sourceBtn').click();
+    assert.match(await page.locator('#officialPage').getAttribute('href'),/TR-120033/);
+    const documents=page.locator('.source-doc');
+    assert.equal(await documents.count(),5);
+    for(const section of await documents.all()){
+      const expected=await fs.readFile(path.join(root,await section.getAttribute('data-file')),'utf8');
+      await section.locator('summary').click();
+      await section.locator('pre').filter({hasText:expected.trim().slice(0,20)}).waitFor({timeout:5000});
+      assert.equal(await section.locator('pre').textContent(),expected);
+      await section.locator('summary').click();
+    }
+    await page.keyboard.press('Escape');
+    await page.locator('#sourceSheet').waitFor({state:'hidden'});
     await page.locator('[data-nav="favorites"]').click();
     assert.equal(await page.locator('#caseList [data-open="'+id+'"]').count(),1);
     assert.deepEqual(errors,[],'Runtime errors');
