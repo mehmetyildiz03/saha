@@ -9,7 +9,9 @@ Hastane öncesi acil sağlık konularında eğitim, tekrar ve resmî kaynaklara 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![Validate and deploy Saha](https://github.com/mehmetyildiz03/saha/actions/workflows/pages.yml/badge.svg)](https://github.com/mehmetyildiz03/saha/actions/workflows/pages.yml)
 
-> **Önemli:** Saha112 resmî bir Sağlık Bakanlığı uygulaması değildir. Bağımsız tanı, tedavi veya klinik karar aracı olarak kullanılmamalıdır. [Tıbbi kullanım açıklamasını](DISCLAIMER.md) ve [resmî içerik kaynaklarını](CONTENT_SOURCES.md) okuyun.
+[Beş sıvı kaydının kaynak incelemesi](CLINICAL_REVIEW.md) · [Kullanım kapsamı](REGULATORY_ASSESSMENT.md)
+
+> **Önemli:** Saha112 resmî bir Sağlık Bakanlığı uygulaması değildir. Bu sürüm yalnızca eğitim ve referans içindir. Gerçek hasta bakımında kullanmayın. [Tıbbi kullanım açıklamasını](DISCLAIMER.md) ve [resmî içerik kaynaklarını](CONTENT_SOURCES.md) okuyun.
 
 ## Türkçe
 
@@ -18,9 +20,9 @@ Saha112'nin amacı, Türkçe hastane öncesi acil sağlık kaynaklarını aranab
 ### Özellikler
 
 - 37 yetişkin vaka kartı ve 2 temel protokol; SB-ASH-Y-01–Y-41 kaynak algoritmalarına karşılık gelen kayıtlar.
-- Etkileşimli karar dalları, tam akış görünümü, geri dönme ve sıfırlama.
+- Tüm dalları birlikte inceleme, tekrar için topluca gizleme ve yeniden açma.
 - Vaka, protokol ve içerik arama; kategoriye göre gezinme ve favoriler.
-- Mobil öncelikli arayüz, açık/koyu tema, Hızlı Saha görünümü ve PWA olarak çevrimdışı erişim (ilk başarılı yüklemeden sonra).
+- Mobil öncelikli arayüz, açık/koyu tema, Hızlı Referans görünümü ve PWA olarak çevrimdışı erişim (ilk başarılı yüklemeden sonra).
 - Kayıt düzeyinde algoritma kodu, PDF sayfası ve kaynak bilgileri. Çocuk ve doğum/yenidoğan bölümleri kalite kontrolü tamamlanana kadar kapalıdır.
 
 ### Proje yapısı
@@ -40,13 +42,13 @@ Uygulama HTML, CSS ve JavaScript ile çalışır. Ürün çalışırken npm veya
 
 Saha112 is an independent project designed to make Turkish prehospital emergency care flowcharts searchable, readable on phones and available offline for education and study. It includes 37 adult case cards, two core protocols and references to official source algorithms, pages and versions.
 
-- Interactive source branches, full flow view and reversible navigation.
-- Search, categories, favorites, light/dark themes and a field-view layout.
+- Compare all source branches together. Hide and reveal the group for self-study.
+- Search, categories, favorites, light/dark themes and a compact reference layout.
 - Static HTML, CSS and JavaScript with a progressive web app service worker.
 - Automated data-integrity, UI and browser regression checks.
 - Pediatric and obstetric/neonatal sections remain disabled pending quality review.
 
-The project is **not an official Ministry of Health application** and is not independently validated for clinical decision-making. Consult the [medical disclaimer](DISCLAIMER.md) and [clinical content sources](CONTENT_SOURCES.md).
+For education and reference only. Do not use for patient care. The project is **not an official Ministry of Health application** and is not independently validated for clinical decision-making. Consult the [medical disclaimer](DISCLAIMER.md) and [clinical content sources](CONTENT_SOURCES.md).
 
 ## Yerel geliştirme ve test / Local development and testing
 
@@ -107,6 +109,6 @@ Keşfet, Kütüphane ve Kaydedilenler ekranları, kategori kutuları, masaüstü
 
 ### Saha 3.1.0
 
-Bağımsız tasarım sistemi, mobil taşma düzeltmeleri, dokunma hedefleri, duyarlı düzende karar dalları, ileri/geri/tam harita gezinmesi ve Hızlı Saha modunda DOM ile görsel sıralamanın uyumu. Kaynak referansları, uyarılar ve yetki gösterimleri korunur. Tarihsel `styles.css` git içinde kalır, ancak yüklenmez, önbelleğe alınmaz veya Actions yayınında dağıtılmaz.
+Bağımsız tasarım sistemi, mobil taşma düzeltmeleri, dokunma hedefleri, duyarlı düzende karar dalları, tüm dalları karşılaştırma ve Hızlı Referans modunda DOM ile görsel sıralamanın uyumu. Kaynak referansları, uyarılar ve yetki gösterimleri korunur. Tarihsel `styles.css` git içinde kalır, ancak yüklenmez, önbelleğe alınmaz veya Actions yayınında dağıtılmaz.
 
 The redesign preserves the previous clinical source bytes and separates its PWA cache and preferences from the earlier application. See [SOURCE-HISTORY.md](SOURCE-HISTORY.md) for detailed change and audit records.

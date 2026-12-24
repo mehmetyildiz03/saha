@@ -656,6 +656,15 @@ if(bicarbonate?.authority!=='SKKM'||bicarbonate?.dose!=='1–2 mEq/kg'||!String(
 for(const term of ['QRS >0,10 sn','5 küçük kare >100 ms QRS','8 küçük kare >160 ms QRS'])if(!JSON.stringify(tcaCase).includes(term))err(`Y-37 QRS öğesi eksik: ${term}`);
 for(const term of ['antikolinerjik sendrom','deliryum','kırmızı-kuru cilt','solunum arresti','şok tedavisini geciktirme','erken monitörizasyon'])if(!JSON.stringify(tcaCase).toLocaleLowerCase('tr-TR').includes(term.toLocaleLowerCase('tr-TR')))err(`Y-37 TCA Anahtar Nokta eksik: ${term}`);
 
+// Only these specific Ek-2 boxes lack a numeric volume/rate. See CLINICAL_REVIEW.md.
+const fluidRefs=new Map([
+  ['electrical-burn',[29,51,0,'Ringer Laktat — rabdomiyoliz riski','Erken ve yeterli sıvı tedavisi','OTHER','']],
+  ['ccb-beta-blocker-poisoning',[34,58,0,'%0,9 NaCl / Ringer Laktat','IV hidrasyon','IV','SKB >90 mmHg hedefiyle']],
+  ['opioid-poisoning',[36,62,1,'%0,9 NaCl — hipotansiyon','IV yükleme','IV','']],
+  ['tca-poisoning',[37,64,1,'%0,9 NaCl — hipotansiyon','Yükleme','OTHER','']],
+  ['head-trauma',[40,71,0,'IV sıvı tedavisi','SKB >100 mmHg hedefiyle','IV','']]
+]);
+const checkedFluids=new Set();
 for(const [i,c] of (CASES||[]).entries()){
   for(const [g,group] of (c.referenceGroups||[]).entries()){
     if(!group?.title||!Array.isArray(group?.items)||!group.items.length)err(`${c.id}: referenceGroups[${g}] başlık/öğe yapısı bozuk`);
@@ -745,6 +754,17 @@ for(const [i,c] of (CASES||[]).entries()){
     if(!Array.isArray(m.routes)||!m.routes.length)err(`${mt}: routes eksik`);
     for(const route of m.routes||[])if(!allowedRoutes.has(route))err(`${mt}: geçersiz route ${route}`);
     const doseText=String(m.dose||'');const doseLower=doseText.toLocaleLowerCase('tr-TR');const nonNumericInfusion=doseLower.includes('infüzyon');
+    const ref=fluidRefs.get(c.id);
+    if(ref && mi===ref[2]){
+      const [code,page,,name,dose,route,repeat]=ref;
+      if(c.source?.algorithmCodes?.includes('SB-ASH-Y-'+code) && String(c.source.page).includes(String(page)) &&
+         m.name===name && m.dose===dose && m.repeat===repeat && !m.maxDose &&
+         m.routes?.length===1 && m.routes[0]===route && m.practitionerAuthority==='AABT' && m.authority==='DIRECT'){
+        checkedFluids.add(c.id);
+        console.log(`INFO ${mt}: Ek-2 Y-${code} s. ${page} • sıvı hacmi ve hızı verilmemiş`);
+        continue;
+      }
+    }
     if(!/[0-9%]/.test(doseText)&&!nonNumericInfusion)warn(`${mt}: doz sayısal birim içermiyor (${m.dose})`);
     if(/[0-9]\s*(mg|mcg|mEq|g|ml|mL)/i.test(doseText)===false&&!nonNumericInfusion&&!doseText.includes('%'))warn(`${mt}: doz birimi gözden geçir (${m.dose})`);
   }
@@ -769,6 +789,7 @@ try{
   for(const f of ['index.html','saha-design.css','cases-data.js','app-core.js','manifest.webmanifest','icon.svg'])if(!sw.includes(`./${f}`))err(`sw.js CORE içinde eksik: ${f}`);
 }catch(e){err(`sw.js doğrulama hatası: ${e.message}`)}
 
+for(const id of fluidRefs.keys())if(!checkedFluids.has(id))err(id+' sıvı kaydı değişti, Ek-2 ile tekrar karşılaştırın');
 console.log(`Saha112 QA: ${CASES?.length||0} vaka, ${errors.length} hata, ${warnings.length} uyarı`);
 for(const w of warnings)console.warn(`WARN ${w}`);
 for(const e of errors)console.error(`ERROR ${e}`);

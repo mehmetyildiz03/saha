@@ -41,7 +41,7 @@ assert(app.includes('Önceliği, müdahaleyi veya nakil kararını değiştirebi
 assert(html.includes('aria-haspopup="dialog"')&&html.includes('aria-controls="sourceSheet"'),'Kaynak dialog erişilebilirlik ilişkisi eksik');
 assert(!html.includes('id="detailView" class="detail-view hidden" aria-live="polite"'),'Büyük dinamik detay ekranı aria-live ile gereksiz toplu ekran okuyucu anonsu yapıyor');
 assert(app.includes('const safeArray=(key)=>')&&app.includes('favorites:new Set(safeArray(STORAGE.favorites))')&&app.includes('recent:safeArray(STORAGE.recent)'),'Bozuk localStorage dizi tipleri uygulama başlangıcını kırabilir');
-assert(app.includes('function priorityRank(c)')&&app.includes("state.density==='compact'"),'Hızlı Saha öncelik sıralaması eksik');
+assert(app.includes('function priorityRank(c)')&&app.includes("state.density==='compact'"),'Hızlı Referans öncelik sıralaması eksik');
 assert(app.includes("p.status==='active'&&n>0")&&app.includes("function populationAvailable(id)")&&app.includes("p.status==='active'&&populationCount(p.id)>0")&&app.includes("disabled")&&app.includes("Yakında"),'QA-pending hasta grubu kısmi reviewed kartlarla erken açılabilir');
 assert(!html.includes('Saha karar desteği')&&!html.includes('Resmî akış şemalarına bağlı')&&!html.includes('Sık kullandıkların')&&!html.includes('Kritik ve sık kullanılan vakalar'),'Eski/iddialı ürün dili kullanıcı arayüzünde kaldı');
 assert(!html.includes('ilk 30 saniye')&&!app.includes('İlk 30 saniye')&&!app.includes('İlk 30 sn'),'İlk 30 saniye terminolojisi kaldı');
@@ -58,13 +58,13 @@ assert(app.includes('aria-pressed="${active}"')&&!app.includes('role="tab" aria-
 assert(app.includes("returnFocus={type:'case',id}")&&app.includes("returnFocus={type:'protocol',id}")&&app.includes("querySelector('.back-btn')?.focus({preventScroll:true})")&&app.includes("[...document.querySelectorAll(selector)].find(node=>node.getClientRects().length>0)?.focus({preventScroll:true})"),'Detay aç/kapa klavye odağı korunmuyor');
 assert(app.includes('case-icon" aria-hidden="true"')&&app.includes('chev" aria-hidden="true"')&&html.includes('nav-item active')&&html.includes('svg viewBox="0 0 24 24" aria-hidden="true"'),'Dekoratif vaka/navigasyon glifleri ekran okuyucudan gizlenmiyor');
 assert(app.includes("function pushDetailHistory(type,id,{nested=false}={})")&&app.includes("saha112Detail:{type,id,depth}")&&app.includes("history:'back',browserHistory:false")&&app.includes("window.history.go(-depth)")&&app.includes("addEventListener('popstate'"),'Detay/protokol zinciri tarayıcı ve Android/PWA geri geçmişiyle tutarlı değil');
-assert(app.includes('function detailModeSwitch()')&&app.includes('data-density-toggle')&&app.includes("Hızlı Saha • Olay anı")&&app.includes("Standart • Eğitim")&&app.includes("compact?'Hızlı Saha':'Standart'"),'Standart/Hızlı Saha ürün ayrımı veya aktif mod etiketi eksik');
-assert(app.includes('function modeContextBanner()')&&app.includes('Standart görünüm')&&app.includes('Olay anı görünümü')&&!app.includes('fieldModeBanner'),'Standart/Hızlı Saha ortak mod bilgi bandı eksik');
+assert(app.includes('function detailModeSwitch()')&&app.includes('data-density-toggle')&&app.includes("Hızlı Referans • Eğitim")&&app.includes("Standart • Eğitim")&&app.includes("compact?'Hızlı Referans':'Standart'"),'Standart/Hızlı Referans ürün ayrımı veya aktif mod etiketi eksik');
+assert(app.includes('function modeContextBanner()')&&app.includes('Standart görünüm')&&app.includes('Hızlı Referans görünümü')&&!app.includes('fieldModeBanner'),'Standart/Hızlı Referans ortak mod bilgi bandı eksik');
 assert(app.includes('const positioned=chips.map')&&app.includes('item.top<best.top')&&app.includes('activeTop=-Infinity')&&app.includes('top>=activeTop'),'Aktif bölüm seçimi fiziksel bölüm sırasını izlemiyor');
-assert(app.includes('const scrollBefore=scrollY')&&app.includes("scrollTo({top:scrollBefore,behavior:'auto'})")&&!app.includes('scrollBy({top:anchorAfter-anchorBefore'),'Standart/Hızlı Saha değişiminde mutlak scrollY korunmuyor');
+assert(app.includes('const scrollBefore=scrollY')&&app.includes("scrollTo({top:scrollBefore,behavior:'auto'})")&&!app.includes('scrollBy({top:anchorAfter-anchorBefore'),'Standart/Hızlı Referans değişiminde mutlak scrollY korunmuyor');
 assert(app.indexOf("['reference-points','Anahtar','']")<app.indexOf("['medications','İlaçlar','']"),'Standart görünüm jump sırası gerçek DOM sırasıyla eşleşmiyor');
-assert(html.includes('EĞİTİM + SAHA')&&html.includes('Eğitim, tekrar ve hızlı erişim'),'Standart görünümün eğitim/referans dili eksik');
-assert(app.includes("const tabs=$$('.severity-tab')")&&app.includes("tabs.indexOf(severityTab)"),'Klinik ayrım sekmelerinin klavye Arrow/Home/End gezinmesi bozuk');
+assert(html.includes('EĞİTİM + REFERANS')&&html.includes('Eğitim, tekrar ve hızlı erişim'),'Standart görünümün eğitim/referans dili eksik');
+assert(!app.includes('data-level='),'Tek hastaya göre düzey seçimi etkin');
 assert(app.includes("const visibleQuick=Array.isArray(c.algorithmSteps)?[]:(c.quick||[])")&&app.includes("const visibleDecision=c.decisionIntegrated?[]"),'Arama görünmeyen legacy quick/decision metinlerini indeksliyor');
 assert(app.includes("const scrollBehavior=()=>prefersReducedMotion()?'auto':'smooth'")&&!app.includes("behavior:'smooth'"),'Reduced-motion tercihinde JS smooth scroll kapatılmıyor');
 assert(!html.includes('Açık vaka değişmeden kalır'),'PWA güncelleme mesajı yeniden yüklemede vaka durumunu koruduğunu yanlış vaat ediyor');
@@ -122,7 +122,7 @@ assert(data.includes('nabız dolgunluğu ve hızı')&&data.includes('tekrarlayan
 assert(data.includes('kulak çınlaması')&&data.includes('tükürük salgısında artma veya azalma'),'Y-31 genel zehirlenme bulgu tablosu eksik');
 assert(data.includes('kırmızı-kuru cilt')&&data.includes('şok tedavisini geciktirme'),'Y-37 TCA Anahtar Noktaları eksik');
 assert(!data.includes('"code": "Ek-2 • Travma"'),'Eski travma kaynak kodu kaldı');
-assert(app.includes("c.severityView?.title")&&app.includes("c.severity.mild.label")&&app.includes("c.severity.moderate.label")&&app.includes("c.severity.severe.label"),'Severity UI vaka verisine bağlı değil');
+assert(app.includes('c.severityView?.title')&&app.includes('Object.keys(c.severity).map')&&app.includes('esc(s.label)'),'Düzeyler birlikte gösterilmeli');
 for(const id of ['koah','hypovolemic-shock','acute-heart-failure-cardiogenic-shock','altered-consciousness'])assert(data.includes(`"id": "${id}"`),`Yeni yetişkin vaka eksik: ${id}`);
 assert(data.includes('"INHALER"')&&data.includes('"INHALER": "İnhaler"'),'İnhaler yol modeli eksik');
 assert(data.includes('SpO₂ >%93'),'Astım resmî SpO2 >%93 hedefi eksik');
@@ -197,8 +197,7 @@ assert(!app.includes("'severity','Şiddet'")&&app.includes("'severity','Klinik a
 assert(data.includes('"id": "bee"')&&data.includes('"title": "Isırma ve Sokmalar"')&&data.includes('"code": "SB-ASH-Y-26"')&&data.includes('"page": "45"')&&data.includes('"label": "Kara canlıları"')&&data.includes('"label": "Deniz canlıları"')&&data.includes('100–250 mL')&&data.includes('en az 20 dk')&&data.includes('Turnike uygulama')&&data.includes('Ezmeden ve parçalamadan çıkar'),'Y-26 Isırma ve Sokmalar resmî kapsamı eksik');
 assert(!data.includes('"code": "SB-ASH-Y-26 + SB-ASH-Y-22"')&&!data.includes('"title": "Arı Sokması"'),'Eski daraltılmış Y-26 Arı Sokması/Y-22 birleşimi kaldı');
 assert(app.includes("aria-current','page'")&&app.includes("b.removeAttribute('aria-current')"),'Alt menü aktif öğesinde aria-current semantiği eksik');
-assert(app.includes('role="tabpanel"')&&app.includes('aria-labelledby="severity-tab-${level}"')&&app.includes('aria-controls="severityCard"'),'Klinik ayrım tab/tabpanel ARIA bağlantısı eksik');
-assert(app.includes("['ArrowLeft','ArrowRight','Home','End'].includes(e.key)")&&app.includes('b.tabIndex=active?0:-1'),'Klinik ayrım sekmelerinde klavye/roving tabindex desteği eksik');
+assert(!app.includes('severity-tab-'),'Eski şiddet sekmeleri kaldı');
 assert(app.includes('saha112Sheet:true')&&app.includes('closeSourceSheet({fromHistory:true})')&&app.includes("history.state?.saha112Sheet")&&app.includes("e.state?.saha112Sheet"),'Android/PWA kaynak sheet history geri/ileri davranışı tutarlı değil');
 assert(app.includes("showCases('Tümü',{preserveQuery:true})")&&app.includes("el.search.focus({preventScroll:true})"),'Mobil arama her tuş vuruşunda tekrar scrollIntoView çalıştırıyor');
 
@@ -256,7 +255,7 @@ console.log(`Saha112 UI audit: ${errors.length} hata`);
 for(const e of errors)console.error('ERROR '+e);
 
 
-assert(!app.includes("Standart eğitim görünümüne geç")&&!app.includes("Hızlı Saha olay anı görünümüne geç"),'Mod kontrolü mevcut durum yerine geçiş eylemi metni gösteriyor');
+assert(!app.includes("Standart eğitim görünümüne geç")&&!app.includes("Hızlı Referans olay anı görünümüne geç"),'Mod kontrolü mevcut durum yerine geçiş eylemi metni gösteriyor');
 
 assert(data.includes("Şoklanır Ritim Yönetimi VF / Nabızsız VT Anahtar Noktalar")&&data.includes("Şok Enerji Düzeyi Seçimi tablosunda örnek olarak bifazik 120–200 J"),'Kardiyak arrest şok enerjisi Anahtar Noktalar kaynak bağlamı belirsiz');
 
@@ -268,9 +267,9 @@ assert((app.match(/\$\{modeContextBanner\(\)\}/g)||[]).length===2,'Mod bilgi ban
 
 
 
-assert(app.includes('data-flow-select')&&app.includes('data-flow-trail')&&app.includes('data-choice-result')&&app.includes('function updateFlowExplorer')&&app.includes('function updateChoiceGroup'),'Interactive explorer missing');
-assert(app.includes('persistFlowState')&&app.includes('initializeFlowViews({restore:!browserHistory})'),'Detail history flow restoration missing');
-assert(css.includes('[hidden]{display:none!important}')&&css.includes('.flow-option:focus-visible'),'Hidden branch and focus semantics missing');
+assert(app.includes('data-flow-explorer')&&app.includes('data-choice-result')&&app.includes('study-map'),'Eğitim karşılaştırması eksik');
+assert(!/data-flow-select|data-choice-select|saha112Flow|Hızlı Saha|Olay anı/.test(app+html),'Hasta yönlendirme kontrolleri kaldı');
+assert(css.includes('.study-map>summary:focus-visible'),'Eğitim klavye odağı eksik');
 if(errors.length){for(const e of errors)console.error('ERROR '+e);process.exit(1)}
 
 // Interactive flow contract: no source branching or outcome text is synthesized.

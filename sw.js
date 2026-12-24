@@ -1,5 +1,5 @@
 const CACHE_PREFIX='saha-next-';
-const CACHE='saha-next-v310-docs1';
+const CACHE='saha-next-v310-study1';
 const DOCS=["./DISCLAIMER.md", "./CONTENT_SOURCES.md", "./LICENSE", "./NOTICE", "./THIRD_PARTY_NOTICES.md"];
 const CORE=[...DOCS,'./','./index.html','./saha-design.css?v=3.1.0','./cases-data.js?v=0.59.10','./app-core.js?v=3.1.0','./manifest.webmanifest?v=3.1.0','./icon.svg','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
 const NETWORK_FIRST_DESTINATIONS=new Set(['style','script','manifest']);
