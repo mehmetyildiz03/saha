@@ -1,29 +1,60 @@
-# Saha112 / Saha
+# Saha112
 
-Hastane öncesi acil sağlık konularında eğitim, tekrar ve resmî kaynaklara hızlı erişim için mobil öncelikli, bağımsız bir web uygulaması (PWA).
+**Hastane öncesi acil sağlık eğitimi için çevrimdışı Türkçe vaka kütüphanesi.**
 
-*A mobile-first, offline-capable educational and reference app for prehospital emergency care in Türkiye.*
+Saha112 is a Turkish-language web app for studying prehospital emergency care. Search **37 adult case cards** across **12 categories**, compare the branches of a flowchart and trace each card to its source. Two core protocols are included.
 
-[Uygulamayı aç / Open the app](https://mehmetyildiz03.github.io/saha/) · [Geliştirme geçmişi / Source history](SOURCE-HISTORY.md) · [Kalite kontrolleri / CI](https://github.com/mehmetyildiz03/saha/actions) · [Katkıda bulun / Contribute](CONTRIBUTING.md)
+**[Uygulamayı aç · Open the app](https://mehmetyildiz03.github.io/saha/)** · [Türkçe](#türkçe) · [English](#english) · [Katkı · Contribute](CONTRIBUTING.md) · [Kaynaklar · Sources](CONTENT_SOURCES.md)
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
-[![Validate and deploy Saha](https://github.com/mehmetyildiz03/saha/actions/workflows/pages.yml/badge.svg)](https://github.com/mehmetyildiz03/saha/actions/workflows/pages.yml)
+[![Validate and deploy Saha](https://github.com/mehmetyildiz03/saha/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/mehmetyildiz03/saha/actions/workflows/pages.yml)
 
-[Beş sıvı kaydının kaynak incelemesi](CLINICAL_REVIEW.md) · [Kullanım kapsamı](REGULATORY_ASSESSMENT.md)
+> [!IMPORTANT]
+> Yalnızca eğitim ve tekrar içindir. Saha112 bağımsız bir projedir. Sağlık Bakanlığının resmî uygulaması değildir. Gerçek hasta bakımında kullanmayın.
+>
+> For education only. This independent project has no independent clinical validation and is not an official Ministry of Health app. Do not use it for patient care. [Kullanım sınırları · Medical disclaimer](DISCLAIMER.md)
 
-> **Önemli:** Saha112 resmî bir Sağlık Bakanlığı uygulaması değildir. Bu sürüm yalnızca eğitim ve referans içindir. Gerçek hasta bakımında kullanmayın. [Tıbbi kullanım açıklamasını](DISCLAIMER.md) ve [resmî içerik kaynaklarını](CONTENT_SOURCES.md) okuyun.
+![Masaüstünde Keşfet sayfası, arama alanı ve vaka kategorileri · Desktop library and search](docs/screenshots/desktop-home.png)
 
 ## Türkçe
 
-Saha112'nin amacı, Türkçe hastane öncesi acil sağlık kaynaklarını aranabilir, mobilde okunabilir ve çevrimdışı erişilebilir bir eğitim rehberine dönüştürmektir. Proje kişisel bir girişim olarak geliştirilmiştir.
+**Örnek çalışma** — Arama kutusuna `Isırma` yazın ve **Isırma ve Sokmalar** kartını açın. Kart başlığındaki algoritma kodunu ve PDF sayfasını bulun. **Kaynak** bölümünden Ek-2'yi açıp kartı resmî şemayla karşılaştırın.
 
-### Özellikler
+- **Tekrar yapın.** Dalları olan şemalarda tüm seçenekleri birlikte inceleyin. Kendinizi sınamak için sonuçları topluca gizleyip yeniden açın.
+- **Çevrimdışı çalışın.** İlk yüklemeyi internet bağlantısıyla tamamlayın. Vaka kartları ve uygulamayla gelen beş belge çevrimdışı açılır. Bakanlığın sitesi ve harici PDF için internet gerekir.
+- **Görünümü seçin.** Hızlı Referans aynı içeriğin sırasını değiştirir. Favoriler ve tema tercihi tarayıcıda saklanır.
 
-- 37 yetişkin vaka kartı ve 2 temel protokol; SB-ASH-Y-01–Y-41 kaynak algoritmalarına karşılık gelen kayıtlar.
-- Tüm dalları birlikte inceleme, tekrar için topluca gizleme ve yeniden açma.
-- Vaka, protokol ve içerik arama; kategoriye göre gezinme ve favoriler.
-- Mobil öncelikli arayüz, açık/koyu tema, Hızlı Referans görünümü ve PWA olarak çevrimdışı erişim (ilk başarılı yüklemeden sonra).
-- Kayıt düzeyinde algoritma kodu, PDF sayfası ve kaynak bilgileri. Çocuk ve doğum/yenidoğan bölümleri kalite kontrolü tamamlanana kadar kapalıdır.
+Bu sürüm yetişkin vakalarını kapsar. Çocuk ve doğum/yenidoğan bölümleri inceleme tamamlanana kadar kapalıdır. Arama kutusuna veya hata bildirimlerine gerçek hasta bilgisi girmeyin.
+
+## English
+
+**Try a case** — Search for `Isırma` and open **Isırma ve Sokmalar** (bites and stings). The heading identifies the algorithm and printed page. Open **Kaynak** (source) to compare the card with the original Ek-2 flowchart.
+
+- **Study the alternatives.** Reveal or hide all branches together for self-study. Quick Reference changes the reading order.
+- **Study offline.** Load the app online once to cache the cards and five bundled documents. External websites and the Ministry PDF require connectivity.
+- **Keep a reading list.** Favorites and theme preferences stay in the browser.
+
+The interface and source material are in Turkish. Pediatric and obstetric/neonatal content remains disabled pending review. Keep patient information out of searches and issue reports.
+
+### Mobil görünüm / Mobile preview
+
+| Koyu tema · Dark mode | Vaka kartı · Case detail |
+| :---: | :---: |
+| <img src="docs/screenshots/mobile-dark.png" width="285" alt="Koyu temada mobil ana sayfa · Mobile home in dark mode"> | <img src="docs/screenshots/mobile-detail.png" width="285" alt="Isırma ve Sokmalar vaka kartı · Bites and stings case card"> |
+
+[Tarayıcı testi ve ekran görüntüleri · Browser run and screenshots](https://github.com/mehmetyildiz03/saha/actions/runs/51595370893) · [Kaynak geçmişi · Source history](SOURCE-HISTORY.md)
+
+## Doğrulama / Verification
+
+| Kontrol · Check | Kapsam · Scope |
+| --- | --- |
+| [Veri · Data](scripts/validate.mjs) | 37 vaka ve 5 özel sıvı kaydı · 37 cases and 5 source-specific fluid checks |
+| [Tarayıcı · Browser](scripts/browser-smoke.mjs) | 37 vaka, 2 protokol, 64 dal, 50 sonuç · Mobile and desktop, light and dark themes, offline access |
+| [Kaynak bütünlüğü · Integrity](scripts/design-audit.mjs) | Klinik dosyanın sürümle eşleşmesi · Byte-for-byte comparison with the recorded clinical snapshot |
+
+Otomatik kontroller yazılımın davranışını sınar. Klinik geçerlilik ayrıca değerlendirilmelidir. Automated tests do not establish clinical safety.
+
+[Beş kaydın incelemesi · Limited source review](CLINICAL_REVIEW.md) · [Kullanım kapsamı · Intended use](REGULATORY_ASSESSMENT.md)
 
 ### Proje yapısı
 
@@ -38,17 +69,7 @@ Saha112'nin amacı, Türkçe hastane öncesi acil sağlık kaynaklarını aranab
 
 Uygulama HTML, CSS ve JavaScript ile çalışır. Ürün çalışırken npm veya CDN bağımlılığı yoktur. Node.js ve Playwright test ortamında, Python ise ikon üretiminde kullanılır. Yerel depolama ve önbellek kullanıcı tercihleriyle çevrimdışı işleyişi destekler.
 
-## English
-
-Saha112 is an independent project designed to make Turkish prehospital emergency care flowcharts searchable, readable on phones and available offline for education and study. It includes 37 adult case cards, two core protocols and references to official source algorithms, pages and versions.
-
-- Compare all source branches together. Hide and reveal the group for self-study.
-- Search, categories, favorites, light/dark themes and a compact reference layout.
-- Static HTML, CSS and JavaScript with a progressive web app service worker.
-- Automated data-integrity, UI and browser regression checks.
-- Pediatric and obstetric/neonatal sections remain disabled pending quality review.
-
-For education and reference only. Do not use for patient care. The project is **not an official Ministry of Health application** and is not independently validated for clinical decision-making. Consult the [medical disclaimer](DISCLAIMER.md) and [clinical content sources](CONTENT_SOURCES.md).
+Static HTML, CSS and JavaScript. The app has no runtime npm or CDN dependencies.
 
 ## Yerel geliştirme ve test / Local development and testing
 
@@ -61,9 +82,9 @@ python3 scripts/build_icons.py
 python3 -m http.server 8000
 ```
 
-Tarayıcıda http://localhost:8000 adresini açın. PWA davranışı için localhost veya HTTPS kullanın.
+Tarayıcıda http://localhost:8000 adresini açın. Use localhost or HTTPS for offline support.
 
-Ayrı terminalde / In a separate terminal:
+Proje dizininde ikinci bir terminal açın. Run these checks from the project root in a second terminal.
 
 ```sh
 node --check cases-data.js
@@ -80,8 +101,6 @@ node scripts/browser-smoke.mjs
 Linux'ta gereken sistem paketleri için `npx playwright install --with-deps chromium` kullanılabilir.
 
 GitHub Pages, Actions yayın akışıyla çalışacak şekilde tasarlanmıştır. `main` dalındaki yayın öncesinde doğrulama ve mobil/masaüstü tarayıcı testleri yürütülür. Test çıktıları ve ekran görüntüleri [Actions](https://github.com/mehmetyildiz03/saha/actions) üzerinden takip edilebilir. Main/root statik yayın seçeneğinde test kapısı zorunlu olmayabilir.
-
-Son kaynak sürümü 3.1.0 için [25 Kasım 2026 (TR) CI çalışması](https://github.com/mehmetyildiz03/saha/actions/runs/45514056821) başarılıdır. Bu otomatik kontroller yazılım davranışı ve kaynak bütünlüğünü değerlendirir; bağımsız klinik validasyon yerine geçmez.
 
 ## Lisans / License
 
