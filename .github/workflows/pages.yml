@@ -67,11 +67,14 @@ jobs:
       - name: Prepare static release
         run: |
           mkdir _site
-          cp index.html saha-design.css cases-data.js app-core.js sw.js manifest.webmanifest icon.svg icon-192.png icon-512.png apple-touch-icon.png .nojekyll _site/
+          cp index.html saha-design.css cases-data.js app-core.js sw.js manifest.webmanifest icon.svg icon-192.png icon-512.png apple-touch-icon.png .nojekyll LICENSE NOTICE THIRD_PARTY_NOTICES.md CONTENT_SOURCES.md DISCLAIMER.md _site/
       - name: Archive Pages release
         run: |
           tar --dereference --hard-dereference --directory _site -cvf "$RUNNER_TEMP/artifact.tar" --exclude=.git --exclude=.github .
           tar -tf "$RUNNER_TEMP/artifact.tar" | grep -Fx './index.html'
+          for document in LICENSE NOTICE THIRD_PARTY_NOTICES.md CONTENT_SOURCES.md DISCLAIMER.md; do
+            tar -tf "$RUNNER_TEMP/artifact.tar" | grep -Fx "./$document"
+          done
       - name: Upload uniquely named Pages artifact
         id: upload
         uses: actions/upload-artifact@v7
