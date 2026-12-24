@@ -176,3 +176,14 @@ html[data-density="compact"] #detailView #medications{order:50}
 .flow-option:focus-visible,.flow-choice-button:focus-visible,.flow-controls button:focus-visible,.flow-choice-footer button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 @media(max-width:440px){.flow-console{padding:12px}.flow-controls{gap:6px}.flow-controls button,.flow-choice-footer button{font-size:11px;padding:7px 9px}.flow-controls .flow-full,.flow-choice-footer .flow-full{margin-left:0}.flow-option{padding:11px;gap:8px}.flow-option-icon{width:33px;height:33px}.flow-explorer[data-flow-mode=guided] .algo-branch.flow-selected{padding:8px!important}.flow-explorer .algo-branch-children .flow-option{padding:8px;gap:6px}.flow-explorer .algo-depth-2 .flow-option,.flow-explorer .algo-depth-3 .flow-option{min-height:64px}.flow-option-copy strong{font-size:14px}}
 @media(hover:hover) and (pointer:fine){.flow-option:hover,.flow-choice-button:hover{transform:translateY(-2px);border-color:var(--forest)}}
+
+.source-doc{border-bottom:1px solid var(--edge)}
+.source-doc summary{cursor:pointer;padding:14px 0;font-weight:600}
+.source-doc pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.55;max-height:36dvh;overflow:auto;padding:12px;background:var(--soft);border-radius:12px}
+
+.study-map{min-width:0;overflow-wrap:anywhere}
+.study-map>summary{cursor:pointer;color:var(--text);background:var(--soft);font-weight:700;padding:13px;border-radius:12px;margin-bottom:10px}
+.study-map>summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.study-note,.severity-card+.severity-card{margin-top:12px}
+/* Remove collapsed answers from layout even when the browser retains their geometry. */
+.study-map:not([open]) > :not(summary){display:none!important}

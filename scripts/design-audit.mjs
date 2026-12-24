@@ -21,4 +21,4 @@ assert(app.includes('workspace-brand')&&app.includes('dose-panel')&&app.includes
 assert(css.includes('--rail:228px')&&css.includes('grid-template-columns:repeat(3,minmax(0,1fr))'));
 console.log('PASS: clinical source byte identity, design linkage, isolated cache and storage, responsive and accessible theme hooks.');
 
-assert(app.includes('data-flow-explorer')&&app.includes('data-flow-choice')&&css.includes('.flow-option')&&css.includes('.flow-choice-button'),'Interactive flow design missing');
+assert(app.includes('data-flow-explorer')&&app.includes('data-flow-choice')&&css.includes('.study-map')&&app.includes('<summary>İki kolu karşılaştır'),'Interactive flow design missing');

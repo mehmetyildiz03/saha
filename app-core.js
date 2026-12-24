@@ -62,10 +62,10 @@ function scheduleDetailJumpUpdate(){
 }
 function detailModeSwitch(){
   const compact=state.density==='compact';
-  return `<button type="button" class="jump-chip mode-switch ${compact?'active':''}" data-density-toggle aria-pressed="${compact}"><span aria-hidden="true">⚡</span><span data-density-label>${compact?'Hızlı Saha':'Standart'}</span></button>`;
+  return `<button type="button" class="jump-chip mode-switch ${compact?'active':''}" data-density-toggle aria-pressed="${compact}"><span aria-hidden="true">⚡</span><span data-density-label>${compact?'Hızlı Referans':'Standart'}</span></button>`;
 }
 function modeContextBanner(){
-  return '<div class="mode-context-banner" aria-live="off"><div class="mode-context-copy standard-context"><strong>Standart görünüm</strong><span>Eğitim ve referans • Tüm klinik bağlam görünür</span></div><div class="mode-context-copy field-context"><strong>⚡ Olay anı görünümü</strong><span>Kritik bilgi öncelikli • Eylem, karar ve dozlar önde</span></div></div>';
+  return '<div class="mode-context-banner" aria-live="off"><div class="mode-context-copy standard-context"><strong>Standart görünüm</strong><span>Eğitim ve referans • Gerçek hasta bakımında kullanmayın</span></div><div class="mode-context-copy field-context"><strong>⚡ Hızlı Referans görünümü</strong><span>Yalnızca tekrar için • Gerçek hasta bakımında kullanmayın</span></div></div>';
 }
 function authorityClass(key){return key==='DIRECT'?'direct':key==='SKKM'?'skkm':'algorithm'}
 function authorityMarkup(key,{legend=false}={}){
@@ -119,14 +119,14 @@ function applyDensity(){
   syncWorkspaceOrder(compact);
   el.fieldToggle?.classList.toggle('active',compact);
   el.fieldToggle?.setAttribute('aria-pressed',String(compact));
-  el.fieldToggle?.setAttribute('aria-label','Hızlı Saha');
-  el.fieldToggle?.setAttribute('title',compact?'Hızlı Saha':'Standart');
-  if(el.modePill){el.modePill.textContent=compact?'Hızlı Saha • Olay anı':'Standart • Eğitim';el.modePill.dataset.state=compact?'field':'standard'}
+  el.fieldToggle?.setAttribute('aria-label','Hızlı Referans');
+  el.fieldToggle?.setAttribute('title',compact?'Hızlı Referans':'Standart');
+  if(el.modePill){el.modePill.textContent=compact?'Hızlı Referans • Eğitim':'Standart • Eğitim';el.modePill.dataset.state=compact?'field':'standard'}
   $$('[data-density-toggle]').forEach(button=>{
     button.classList.toggle('active',compact);
     button.setAttribute('aria-pressed',String(compact));
     const label=button.querySelector('[data-density-label]');
-    if(label)label.textContent=compact?'Hızlı Saha':'Standart';
+    if(label)label.textContent=compact?'Hızlı Referans':'Standart';
   });
 }
 function toggleDensity(){
@@ -191,12 +191,12 @@ function renderPopulations(){
     return `<button type="button" aria-pressed="${active}" aria-disabled="${!available}" ${available?'':'disabled'} class="population-tab ${active?'active':''} ${available?'':'pending'}" data-population="${p.id}"><span>${esc(p.label)}</span><small>${available?n:'Yakında'}</small></button>`;
   }).join('');
 }
-const CATEGORY_PATHS={"Resüsitasyon":"<path d=\"M2 12h5l3-7 4 14 3-7h5\"/>","Kardiyak":"<path d=\"M20.8 8.6c0 4.6-8.8 10-8.8 10s-8.8-5.4-8.8-10a4.8 4.8 0 0 1 8.8-2.5 4.8 4.8 0 0 1 8.8 2.5Z\"/>","Solunum":"<path d=\"M12 3v8m0 0-3-3m3 3 3-3M8 5c-3 1-5 6-5 10 0 3 2 5 5 4l2-1v-6m6-7c3 1 5 6 5 10 0 3-2 5-5 4l-2-1v-6\"/>","Nörolojik":"<path d=\"M12 5c-1-4-7-3-7 2-4 1-4 7-1 8-1 5 5 7 8 3m0-13c1-4 7-3 7 2 4 1 4 7 1 8 1 5-5 7-8 3m0-13v13\"/>","Travma":"<path d=\"m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Zm0 5v8m-4-4h8\"/>","Zehirlenme":"<path d=\"M9 3h6m-5 0v7l-5 8a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-8V3M8 15h8\"/>","Çevresel":"<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2\"/>","Alerji":"<path d=\"M20 4C7 3 3 9 5 15c2 5 11 6 15-11ZM5 19 15 9\"/>","Dolaşım":"<path d=\"M12 3c3 5 7 9 7 13a7 7 0 0 1-14 0c0-4 4-8 7-13Z\"/>","Metabolik":"<path d=\"m12 3 9 5v8l-9 5-9-5V8l9-5Zm0 5v8m-4-4h8\"/>","Genel":"<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"5\"/><path d=\"M12 8v8m-4-4h8\"/>","Afet":"<path d=\"M12 3 2 20h20L12 3Zm0 6v5m0 3h.01\"/>"};
+const CATEGORY_PATHS={"Resüsitasyon": "<path d=\"M2 13H7L9.5 5 13 19 16 10 18 13H22\"/>", "Kardiyak": "<path d=\"M12 20C9 17 2 13 3 8Q5 1 12 7Q19 1 21 8C22 13 15 17 12 20Z\"/>", "Solunum": "<path d=\"M12 2v8l-5 4m5-4 5 4M8 6Q3 9 3 18q0 4 7 0v-3M16 6q5 3 5 12 0 4-7 0v-3\"/>", "Nörolojik": "<path d=\"M12 20V5C9 1 4 5 5 9Q0 13 5 16q0 7 7 4 7 3 7-4 5-3 0-7C20 5 15 1 12 5M5 9l3 2m11-2-3 2M8 15l-3 1m11-1 3 1\"/>", "Travma": "<path d=\"M4 5Q9 5 12 2q3 3 8 3v6q0 6-8 11-8-5-8-11ZM9 11h6m-3-3v6\"/>", "Zehirlenme": "<path d=\"M8 3h8M10 3v7L4 20h16l-6-10V3M8 14h8\"/>", "Çevresel": "<path d=\"M12 7.5a4.5 4.5 0 1 0 .01 0M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5\"/>", "Alerji": "<path d=\"M5 18Q1 4 21 4q-1 18-16 14ZM3 21 15 10\"/>", "Dolaşım": "<path d=\"M12 2C10 7 5 10 5 15a7 7 0 0 0 14 0C19 10 14 7 12 2ZM9 15q0 2 2 3\"/>", "Metabolik": "<path d=\"M2 12 7 4h10l5 8-5 8H7ZM8 12h8m-4-4v8\"/>", "Genel": "<path d=\"M4 7h16v13H4zM9 7V4h6v3m-6 6h6m-3-3v6\"/>", "Afet": "<path d=\"M3 19 12 3l9 16ZM12 10v3m0 3v.2\"/>"};
 const CATEGORY_TONES={"Resüsitasyon":"berry","Kardiyak":"berry","Solunum":"sky","Nörolojik":"lavender","Travma":"peach","Zehirlenme":"lavender","Çevresel":"lime","Alerji":"lime","Dolaşım":"berry","Metabolik":"peach","Genel":"sky","Afet":"peach"};
 function categoryIcon(category){return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+(CATEGORY_PATHS[category]||CATEGORY_PATHS.Genel)+'</svg>'}
 function renderCategoryTiles(){const list=casesForPopulation();const target=$('#categoryTiles');if(!target)return;target.innerHTML=categories().slice(1).map(category=>'<button type="button" class="category-tile" data-category-open="'+esc(category)+'" data-tone="'+(CATEGORY_TONES[category]||'sky')+'"><span class="tile-icon">'+categoryIcon(category)+'</span><span class="tile-name">'+esc(category)+'</span><span class="tile-count">'+list.filter(c=>c.category===category).length+' vaka</span><span class="tile-arrow" aria-hidden="true">↗</span></button>').join('')}
 function renderFilters(){const cats=categories();if(!cats.includes(state.category))state.category='Tümü';el.filters.innerHTML=cats.map(c=>`<button type="button" aria-pressed="${state.category===c}" class="filter-chip ${state.category===c?'active':''}" data-filter="${esc(c)}">${esc(c)}</button>`).join('')}
-function renderStats(){const all=casesForPopulation();el.statCases.textContent=String(all.length);el.statCategories.textContent=String(new Set(all.map(c=>c.category)).size);el.statCasesText.textContent=all.length?'Doğrulanmış içerik':`${popMeta(state.population).algorithmRange} • QA bekliyor`}
+function renderStats(){const all=casesForPopulation();el.statCases.textContent=String(all.length);el.statCategories.textContent=String(new Set(all.map(c=>c.category)).size);el.statCasesText.textContent=all.length?'Vaka kartı':`${popMeta(state.population).algorithmRange} • QA bekliyor`}
 function emptyLibrary(){const p=popMeta(state.population);return `<div class="empty-state planned"><div class="empty-icon">◎</div><h3>${esc(p.label)} kütüphanesi QA aşamasında</h3><p>${esc(p.algorithmRange)} için altyapı hazır. Kaynak-kod-doz-yetki doğrulaması tamamlanmadan klinik kart yayınlanmıyor.</p></div>`}
 function protocolSearchText(p){
   const flow=(p.flow||[]).flatMap(item=>[item.lead,item.question,item.yes,item.no,item.html,item.targetCode,item.buttonLabel,item.noButtonLabel]);
@@ -214,9 +214,16 @@ function protocolContactBadge(){return '<span class="protocol-contact-badge" ari
 function protocolBranchLink(label,id){
   return id?`<button type="button" class="protocol-branch-link" data-protocol-open="${esc(id)}">${esc(label||'Protokolü aç')} <span aria-hidden="true">›</span></button>`:'';
 }
-function renderChoiceGroup(key,question,yes,no,{lead='',yesExtra='',noExtra='',protocol=false}={}){
+function renderChoiceGroup(question,yes,no,{lead='',yesExtra='',noExtra='',protocol=false}={}){
   const cls=protocol?'protocol-branch':'branch';
-  return `<div class="flow-choice-group" data-flow-key="${esc(key)}" data-flow-choice data-choice="" data-flow-mode="guided"><div class="flow-question"><span class="flow-console-icon" aria-hidden="true">?</span><div>${lead?'<p>'+esc(lead)+'</p>':''}<strong>${esc(question)}</strong></div></div><div class="flow-choice-controls" role="group" aria-label="Karar seçenekleri"><button type="button" class="flow-choice-button yes" data-choice-select="yes" aria-pressed="false"><span aria-hidden="true">✓</span> Evet <span aria-hidden="true">›</span></button><button type="button" class="flow-choice-button no" data-choice-select="no" aria-pressed="false"><span aria-hidden="true">−</span> Hayır <span aria-hidden="true">›</span></button></div><div class="flow-choice-outcomes ${protocol?'protocol-decision-branches':'decision-branches'}"><div class="${cls} yes" data-choice-result="yes" hidden><b>EVET</b><span>${esc(yes)}</span>${yesExtra}</div><div class="${cls} no" data-choice-result="no" hidden><b>HAYIR</b><span>${esc(no)}</span>${noExtra}</div></div><div class="flow-choice-footer"><span data-choice-status aria-live="polite">Bir yanıt seç</span><button type="button" class="flow-back" data-choice-action="back" disabled>‹ Seçime dön</button><button type="button" class="flow-full" data-choice-action="full" aria-pressed="false">▤ İki kolu göster</button></div></div>`;
+  return `<div class="flow-choice-group" data-flow-choice data-flow-mode="full">
+    <div class="flow-question"><div>${lead?'<p>'+esc(lead)+'</p>':''}<strong>${esc(question)}</strong></div></div>
+    <details class="study-map" open><summary>İki kolu karşılaştır</summary>
+      <div class="flow-choice-outcomes ${protocol?'protocol-decision-branches':'decision-branches'}">
+        <div class="${cls} yes" data-choice-result="yes"><b>EVET</b><span>${esc(yes)}</span>${yesExtra}</div>
+        <div class="${cls} no" data-choice-result="no"><b>HAYIR</b><span>${esc(no)}</span>${noExtra}</div>
+      </div>
+    </details></div>`;
 }
 function renderProtocolFlow(p){
   let n=0;
@@ -228,7 +235,7 @@ function renderProtocolFlow(p){
     if(item.type==='decision'){
       const yesLink=protocolBranchLink(item.yesButtonLabel,item.yesTargetProtocolId);
       const noLink=protocolBranchLink(item.noButtonLabel,item.noTargetProtocolId);
-      return `<div class="protocol-decision">${renderChoiceGroup('protocol-'+index,item.question,item.yes,item.no,{lead:item.lead||'',yesExtra:yesLink,noExtra:(item.noSkkmContact?protocolContactBadge():'')+noLink,protocol:true})}</div>`;
+      return `<div class="protocol-decision">${renderChoiceGroup(item.question,item.yes,item.no,{lead:item.lead||'',yesExtra:yesLink,noExtra:(item.noSkkmContact?protocolContactBadge():'')+noLink,protocol:true})}</div>`;
     }
     if(item.type==='transition'){
       const attrs=item.targetProtocolId?`data-protocol-open="${esc(item.targetProtocolId)}"`:item.targetAction?`data-protocol-action="${esc(item.targetAction)}"`:'';
@@ -246,7 +253,7 @@ function pushDetailHistory(type,id,{nested=false}={}){
   const current=window.history.state?.saha112Detail;
   if(current?.type===type&&current?.id===id)return;
   const depth=nested?Math.max(2,(Number(current?.depth)||1)+1):1;
-  window.history.pushState({...window.history.state,saha112Flow:{},saha112Detail:{type,id,depth}},'');
+  window.history.pushState({...window.history.state,saha112Detail:{type,id,depth}},'');
 }
 function openProtocol(id,{history='root',browserHistory=true}={}){
   if(typeof PROTOCOLS==='undefined')return;
@@ -255,7 +262,7 @@ function openProtocol(id,{history='root',browserHistory=true}={}){
   else if(history==='push'&&state.current?.startsWith('protocol:')&&browserHistory)pushDetailHistory('protocol',id,{nested:true});
   state.current=`protocol:${id}`;
   const jumps=[];if(p.keyPoints?.length)jumps.push(['protocol-keypoints','Hatırlatma','']);jumps.push(['protocol-flow','Akış','critical'],['source','Kaynak','']);
-  el.detail.dataset.design='workspace-v3';el.detail.innerHTML=`<header class="detail-top"><div class="workspace-brand"><span class="workspace-logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h5l3-7 4 14 3-7h5"/></svg></span><span><b>saha112</b><small>KLİNİK REHBER • V3.1.0</small></span><button class="workspace-theme" type="button" data-action="detail-theme" aria-label="Tema değiştir"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div><div class="detail-bar"><button type="button" class="back-btn" data-action="back" aria-label="Geri"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6"/></svg></button><div class="detail-title"><div class="kicker">TEMEL PROTOKOL • ${p.order?`${p.order}. ADIM • `:''}${esc(p.category.toUpperCase())}</div><h2>${esc(p.title)}</h2></div><span class="detail-spacer" aria-hidden="true"></span></div><div class="source-ribbon"><span>§</span><span>${esc(p.code)} • PDF s.${esc(p.page)}</span></div><nav class="detail-jumps" aria-label="Klinik bölümler">${detailModeSwitch()}${jumps.map(j=>`<button type="button" class="jump-chip ${j[2]}" data-jump="${j[0]}">${j[1]}</button>`).join('')}</nav></header>
+  el.detail.dataset.design='workspace-v3';el.detail.innerHTML=`<header class="detail-top"><div class="workspace-brand"><span class="workspace-logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13H7L9.5 5 13 19 16 10 18 13H22"/></svg></span><span><b>saha112</b><small>EĞİTİM REHBERİ • V3.1.0</small></span><button class="workspace-theme" type="button" data-action="detail-theme" aria-label="Tema değiştir"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 7.5a4.5 4.5 0 1 0 .01 0M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button></div><div class="detail-bar"><button type="button" class="back-btn" data-action="back" aria-label="Geri"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 4.5 8 12l7.5 7.5"/></svg></button><div class="detail-title"><div class="kicker">TEMEL PROTOKOL • ${p.order?`${p.order}. ADIM • `:''}${esc(p.category.toUpperCase())}</div><h2>${esc(p.title)}</h2></div><span class="detail-spacer" aria-hidden="true"></span></div><div class="source-ribbon"><span>§</span><span>${esc(p.code)} • PDF s.${esc(p.page)}</span></div><nav class="detail-jumps" aria-label="Klinik bölümler">${detailModeSwitch()}${jumps.map(j=>`<button type="button" class="jump-chip ${j[2]}" data-jump="${j[0]}">${j[1]}</button>`).join('')}</nav></header>
   ${modeContextBanner()}
   <div class="detail-body protocol-detail-body" data-tone="lime" style="${caseStyle(p)}">
     <section class="case-summary protocol-summary workspace-overview"><div class="overview-icon">${categoryIcon('Genel')}</div><div><span class="case-category">${p.order?`${p.order}. adım • `:''}Temel Protokol</span><p>${esc(p.summary)}</p><small>${esc(p.helperText||'Bu bölüm vaka kartı değildir; tüm vakalarda başvurulan temel akıştır.')}</small></div></section>
@@ -263,120 +270,7 @@ function openProtocol(id,{history='root',browserHistory=true}={}){
     <section class="detail-section emphasis" id="protocol-flow"><div class="detail-heading"><span class="tiny-icon">⌖</span><div><h3>Uygulama akışı</h3><p>Resmî ${esc(p.code)} sırası korunmuştur.</p></div></div><div class="protocol-flow">${renderProtocolFlow(p)}</div></section>
     ${renderSource(p)}
   </div>`;
-  el.main.classList.add('hidden');el.detail.classList.remove('hidden');el.shell.classList.add('detail-open');initializeFlowViews({restore:!browserHistory});scrollTo(0,0);applyDensity();requestAnimationFrame(()=>{el.detail.querySelector('.back-btn')?.focus({preventScroll:true});scheduleDetailJumpUpdate()});
-}
-
-function readFlowState(){return window.history.state?.saha112Flow||{}}
-function persistFlowState(){
-  if(!window.history.state?.saha112Detail||!state.current)return;
-  const snapshot={};
-  for(const group of el.detail.querySelectorAll('[data-flow-key]')){
-    snapshot[group.dataset.flowKey]={mode:group.dataset.flowMode,path:group.dataset.selectedPath||'',choice:group.dataset.choice||''};
-  }
-  window.history.replaceState({...window.history.state,saha112Flow:snapshot},'');
-}
-function flowNodes(explorer){return [...explorer.querySelectorAll('.algo-branch[data-flow-path]')]}
-function updateFlowExplorer(explorer,{path=explorer.dataset.selectedPath||'',mode=explorer.dataset.flowMode||'guided'}={}){
-  const nodes=flowNodes(explorer), byPath=new Map(nodes.map(n=>[n.dataset.flowPath,n]));
-  if(path&&!byPath.has(path))path='';
-  mode=mode==='full'?'full':'guided';
-  explorer.dataset.selectedPath=path;explorer.dataset.flowMode=mode;
-  for(const node of nodes){
-    const key=node.dataset.flowPath;
-    const isOnPath=path===key||path.startsWith(key+'.');
-    const parent=key.includes('.')?key.slice(0,key.lastIndexOf('.')):'';
-    const isChoice=parent===path;
-    node.hidden=mode!=='full'&&!isOnPath&&!isChoice;
-    node.classList.toggle('flow-selected',mode==='guided'&&isOnPath);
-    const content=node.querySelector(':scope > .branch-content');
-    const option=node.querySelector(':scope > .flow-option');
-    content.hidden=mode==='guided'&&!isOnPath;
-    option.hidden=mode==='full'||isOnPath;
-    option.setAttribute('aria-expanded',String(!content.hidden));
-    const childLabel=content.querySelector(':scope > .flow-child-label');
-    if(childLabel)childLabel.hidden=mode==='full'||key!==path;
-  }
-  const hasChildren=nodes.some(n=>n.dataset.flowPath.startsWith(path+'.'));
-  explorer.querySelector('[data-flow-end]').hidden=mode==='full'||!path||hasChildren;
-  explorer.querySelector('[data-flow-action="back"]').disabled=mode==='full'||!path;
-  explorer.querySelector('[data-flow-action="reset"]').disabled=!path&&mode==='guided';
-  const full=explorer.querySelector('[data-flow-action="full"]');
-  full.setAttribute('aria-pressed',String(mode==='full'));
-  full.textContent=mode==='full'?'↳ Seçimli akış':'▤ Tüm akış';
-  const trail=explorer.querySelector('[data-flow-trail]');
-  const labels=path.split('.').map((_,i,arr)=>byPath.get(arr.slice(0,i+1).join('.'))?.querySelector(':scope > .flow-option strong')?.textContent).filter(Boolean);
-  trail.textContent=mode==='full'?'Tüm dallar açık · Kaynak sırası':labels.length?labels.join('  ›  '):'Henüz kol seçilmedi';
-  explorer.querySelector(':scope > .flow-child-label').hidden=mode==='full'||Boolean(path);
-}
-function updateChoiceGroup(group,{choice=group.dataset.choice||'',mode=group.dataset.flowMode||'guided'}={}){
-  choice=['yes','no'].includes(choice)?choice:'';
-  mode=mode==='full'?'full':'guided';
-  group.dataset.choice=choice;group.dataset.flowMode=mode;
-  for(const button of group.querySelectorAll('[data-choice-select]')){
-    button.setAttribute('aria-pressed',String(button.dataset.choiceSelect===choice&&mode==='guided'));
-  }
-  for(const result of group.querySelectorAll('[data-choice-result]'))result.hidden=mode==='guided'&&result.dataset.choiceResult!==choice;
-  const full=group.querySelector('[data-choice-action="full"]');
-  full.setAttribute('aria-pressed',String(mode==='full'));
-  full.textContent=mode==='full'?'↳ Seçimli görünüm':'▤ İki kolu göster';
-  group.querySelector('[data-choice-action="back"]').disabled=!choice&&mode==='guided';
-  group.querySelector('[data-choice-status]').textContent=mode==='full'?'İki kaynak kolu açık':choice==='yes'?'Evet kolu açık':choice==='no'?'Hayır kolu açık':'Bir yanıt seç';
-}
-function initializeFlowViews({restore=false}={}){
-  const snapshot=restore?readFlowState():{};
-  for(const explorer of el.detail.querySelectorAll('[data-flow-explorer]'))updateFlowExplorer(explorer,snapshot[explorer.dataset.flowKey]||{});
-  for(const group of el.detail.querySelectorAll('[data-flow-choice]'))updateChoiceGroup(group,snapshot[group.dataset.flowKey]||{});
-}
-function focusFlowTarget(target){
-  if(!target)return;
-  target.focus({preventScroll:true});
-  const header=el.detail.querySelector('.detail-top')?.getBoundingClientRect().height||0;
-  const top=target.getBoundingClientRect().top;
-  if(top<header+8||top>innerHeight-90)scrollTo({top:Math.max(0,scrollY+top-header-12),behavior:scrollBehavior()});
-}
-function handleFlowClick(e){
-  const select=e.target.closest('[data-flow-select]');
-  if(select){
-    const explorer=select.closest('[data-flow-explorer]');if(!explorer)return false;
-    updateFlowExplorer(explorer,{path:select.dataset.flowSelect,mode:'guided'});
-    persistFlowState();
-    const node=flowNodes(explorer).find(n=>n.dataset.flowPath===select.dataset.flowSelect);
-    const heading=node?.querySelector(':scope > .branch-content > .algo-branch-head');
-    if(heading){heading.tabIndex=-1;focusFlowTarget(heading)}
-    return true;
-  }
-  const action=e.target.closest('[data-flow-action]');
-  if(action){
-    const explorer=action.closest('[data-flow-explorer]');if(!explorer)return false;
-    const old=explorer.dataset.selectedPath||'';
-    if(action.dataset.flowAction==='back'){
-      const path=old.includes('.')?old.slice(0,old.lastIndexOf('.')):'';
-      updateFlowExplorer(explorer,{path,mode:'guided'});
-      const option=flowNodes(explorer).find(n=>n.dataset.flowPath===old)?.querySelector(':scope > .flow-option');focusFlowTarget(option);
-    }else if(action.dataset.flowAction==='reset'){
-      updateFlowExplorer(explorer,{path:'',mode:'guided'});
-      focusFlowTarget(explorer.querySelector('.flow-option:not([hidden])'));
-    }else if(action.dataset.flowAction==='full'){
-      updateFlowExplorer(explorer,{mode:explorer.dataset.flowMode==='full'?'guided':'full'});
-      focusFlowTarget(action);
-    }
-    persistFlowState();return true;
-  }
-  const choice=e.target.closest('[data-choice-select],[data-choice-action]');
-  if(choice){
-    const group=choice.closest('[data-flow-choice]');if(!group)return false;
-    if(choice.dataset.choiceSelect){
-      updateChoiceGroup(group,{choice:choice.dataset.choiceSelect,mode:'guided'});
-      const outcome=group.querySelector('[data-choice-result="'+choice.dataset.choiceSelect+'"]');
-      outcome.tabIndex=-1;focusFlowTarget(outcome);
-    }else if(choice.dataset.choiceAction==='back'){
-      updateChoiceGroup(group,{choice:'',mode:'guided'});focusFlowTarget(group.querySelector('[data-choice-select="yes"]'));
-    }else if(choice.dataset.choiceAction==='full'){
-      updateChoiceGroup(group,{mode:group.dataset.flowMode==='full'?'guided':'full'});focusFlowTarget(choice);
-    }
-    persistFlowState();return true;
-  }
-  return false;
+  el.main.classList.add('hidden');el.detail.classList.remove('hidden');el.shell.classList.add('detail-open');scrollTo(0,0);applyDensity();requestAnimationFrame(()=>{el.detail.querySelector('.back-btn')?.focus({preventScroll:true});scheduleDetailJumpUpdate()});
 }
 
 function backFromDetail(){
@@ -413,14 +307,20 @@ function renderAll(){ensurePopulationAvailable();renderAppMeta();renderPopulatio
 
 function authorityBadge(m){return m.authority==='DIRECT'?'':authorityMarkup(m.authority)}
 function practitionerBadge(m){return practitionerMarkup(m.practitionerAuthority||'UNVERIFIED')}
+// Keep the versioned Ek-2 data intact. Preserve strict inequalities in Y-40 summaries.
+function studyText(c,text){
+  return c.id==='head-trauma'?text.replace('KŞ 60–300 mg/dL','60 mg/dL < KŞ < 300 mg/dL').replace('60–300 mg/dL','60 mg/dL < KŞ < 300 mg/dL'):text;
+}
 function renderMeds(c){
   if(!c.meds?.length)return '';
   const hasSourceUnspecified=c.meds.some(m=>m.authority==='ALGORITHM');
   const neutralKey=hasSourceUnspecified?'<span class="inline-authority-key neutral-key">• Gri: kaynakta yetki belirtilmemiş</span>':'';
   const cards=c.meds.map(m=>{
     const badges=[authorityBadge(m),practitionerBadge(m)].filter(Boolean).join('');
-    const note=m.note?`<p>${esc(m.note)}</p>`:'';
-    return `<article class="med-card"><div class="med-main"><div><strong>${esc(m.name)}</strong></div>${badges?`<div class="med-badges" aria-label="Yetki göstergeleri">${badges}</div>`:''}</div><div class="dose-panel"><span>DOZ / UYGULAMA</span><strong class="dose">${esc(m.dose)}</strong></div><div class="med-meta"><span>Yol: <b>${esc((m.routes||[]).map(routeLabel).join(' / '))}</b></span>${m.repeat?`<span>Tekrar: <b>${esc(m.repeat)}</b></span>`:''}${m.maxDose?`<span>Maks: <b>${esc(m.maxDose)}</b></span>`:''}</div>${note}</article>`;
+    const target=c.id==='ccb-beta-blocker-poisoning' && m.dose==='IV hidrasyon';
+    const pressure=c.id==='head-trauma' && m.dose==='SKB >100 mmHg hedefiyle';
+    const note=m.note?`<p>${esc(studyText(c,m.note))}</p>`:'';
+    return `<article class="med-card"><div class="med-main"><div><strong>${esc(m.name)}</strong></div>${badges?`<div class="med-badges" aria-label="Yetki göstergeleri">${badges}</div>`:''}</div><div class="dose-panel"><span>${pressure?'HEDEF':'DOZ / UYGULAMA'}</span><strong class="dose">${esc(m.dose)}</strong></div><div class="med-meta"><span>Yol: <b>${esc((m.routes||[]).map(routeLabel).join(' / '))}</b></span>${m.repeat?`<span>${target?'Hedef':'Tekrar'}: <b>${esc(m.repeat)}</b></span>`:''}${m.maxDose?`<span>Maks: <b>${esc(m.maxDose)}</b></span>`:''}</div>${note}</article>`;
   }).join('');
   return `<section class="detail-section meds-section" id="medications"><div class="detail-heading"><span class="tiny-icon">Rx</span><div><h3>İlaç / uygulama özeti</h3><p><span class="inline-authority-key skkm-key">◆ Sarı: SKKM/ÇM</span> ${neutralKey}</p></div></div><div class="med-list">${cards}</div><div class="authority-warning">SKKM/ÇM rozeti yalnız resmî işaret doğrulandığında gösterilir. “Yalnız AABT” yalnız resmî turuncu kutu doğrulandığında gösterilir. Gri yetki rozeti, ilaç/doz resmî kaynakta yer aldığı halde ilgili bölümde SKKM/ÇM veya uygulayıcı yetki kodlaması bulunmadığını ve çıkarım yapılmadığını belirtir.</div></section>`;
 }
@@ -454,7 +354,7 @@ function renderAlgorithmBranch(branch,depth=0,path='0'){
   const steps=(branch.steps||[]).map(step=>renderActionStep(step,{branch:true})).join('');
   const transition=branch.transition?`<div class="algo-transition"><span aria-hidden="true">→</span><strong>${esc(branch.transition)}</strong></div>`:'';
   const children=(branch.branches||[]).map((child,i)=>renderAlgorithmBranch(child,depth+1,path+'.'+i)).join('');
-  return `<section class="algo-branch algo-depth-${safeDepth}${triage}" data-flow-path="${esc(path)}"><button type="button" class="flow-option" data-flow-select="${esc(path)}" aria-expanded="false"><span class="flow-option-icon" aria-hidden="true">◇</span><span class="flow-option-copy"><strong>${esc(branch.label)}</strong>${branch.note?`<small>${esc(branch.note)}</small>`:''}<small>${children?'Alt dalları incele':'Bu kolu incele'}</small></span><span class="flow-chevron" aria-hidden="true">›</span></button><div class="branch-content" hidden><div class="algo-branch-head"><span class="branch-glyph" aria-hidden="true">◇</span><strong>${esc(branch.label)}</strong>${branch.note?`<p>${esc(branch.note)}</p>`:''}</div>${steps?`<div class="algo-branch-steps">${steps}</div>`:''}${transition}${notices}${children?`<div class="flow-child-label">Bir sonraki ilgili kolu seç</div><div class="algo-branch-children">${children}</div>`:''}</div></section>`;
+  return `<section class="algo-branch algo-depth-${safeDepth}${triage}" data-flow-path="${esc(path)}"><div class="branch-content"><div class="algo-branch-head"><span class="branch-glyph" aria-hidden="true">◇</span><strong>${esc(branch.label)}</strong>${branch.note?`<p>${esc(branch.note)}</p>`:''}</div>${steps?`<div class="algo-branch-steps">${steps}</div>`:''}${transition}${notices}${children?`<div class="flow-child-label">Alt dallar</div><div class="algo-branch-children">${children}</div>`:''}</div></section>`;
 }
 function algorithmBranchLayoutClass(c){
   return c.algorithmBranchLayout==='profiles'?' profiles':c.algorithmBranchLayout==='split'?' split':'';
@@ -462,35 +362,35 @@ function algorithmBranchLayoutClass(c){
 function renderAlgorithmBranches(c){
   if(!c.algorithmBranches?.length)return '';
   const layout=algorithmBranchLayoutClass(c);
-  return `<div class="flow-explorer" data-flow-explorer data-flow-key="tree" data-flow-mode="guided" data-selected-path=""><div class="flow-console"><div class="flow-console-head"><span class="flow-console-icon" aria-hidden="true">↳</span><div><strong>Karar akışını keşfet</strong><p>Uygun klinik kolu kendin seç. Birden fazla durum birlikte bulunabilir.</p></div></div><div class="flow-controls"><button type="button" class="flow-back" data-flow-action="back" disabled>‹ Önceki seçim</button><button type="button" class="flow-reset" data-flow-action="reset" disabled>Başa dön</button><button type="button" class="flow-full" data-flow-action="full" aria-pressed="false">▤ Tüm akış</button></div><div class="flow-trail" data-flow-trail aria-live="polite">Henüz kol seçilmedi</div></div><div class="flow-child-label">İlgili kolu seç</div><div class="algorithm-branches${layout}" aria-label="Algoritma dalları">${c.algorithmBranches.map((branch,i)=>renderAlgorithmBranch(branch,0,String(i))).join('')}</div><div class="flow-end" data-flow-end hidden><span aria-hidden="true">✓</span><div><strong>Bu kolun sonuna ulaştın</strong><p>Yeniden değerlendirme için önceki seçime dön veya tüm akışı aç. Bu ifade tedavinin tamamlandığı anlamına gelmez.</p></div></div></div>`;
+  return `<details class="flow-explorer study-map" data-flow-explorer data-flow-mode="full" open><summary>Tüm dalları karşılaştır</summary><div class="algorithm-branches${layout}" aria-label="Algoritma dalları">${c.algorithmBranches.map((branch,i)=>renderAlgorithmBranch(branch,0,String(i))).join('')}</div></details>`;
 }
 function renderAlgorithmAfter(c){
   if(!c.algorithmAfter?.length)return '';
   return `<div class="algorithm-after" aria-label="Algoritma sonrası geçiş">${c.algorithmAfter.map(step=>`<div class="algorithm-after-card"><span class="algorithm-after-arrow">→</span><div><strong>${esc(step.label||'Sonraki adım')}</strong><div>${step.html}</div></div></div>`).join('')}</div>`;
 }
-function renderSeverity(c,level='mild'){if(!c.severity)return '';const s=c.severity[level];return `<div class="severity-card ${level}" id="severityCard" role="tabpanel" aria-labelledby="severity-tab-${level}" tabindex="0"><div class="severity-head"><span class="level-dot"></span><strong>${esc(s.label)}</strong></div><ul>${s.bullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul><div class="action-box"><b>Ne yap?</b><p>${esc(s.action)}</p></div></div>`}
+function renderSeverity(c,level='mild'){if(!c.severity)return '';const s=c.severity[level];return `<div class="severity-card ${level}" ><div class="severity-head"><span class="level-dot"></span><strong>${esc(s.label)}</strong></div><ul>${s.bullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul><div class="action-box"><b>Kaynakta yer alan yaklaşım</b><p>${esc(s.action)}</p></div></div>`}
 function renderReferenceGroups(c){
   if(!c.referenceGroups?.length)return '';
   return `<section class="detail-section subdued-section" id="reference-points"><div class="detail-heading"><span class="tiny-icon">◎</span><div><h3>Resmî Anahtar Noktalar</h3><p>Ek‑2’deki tablo ve saha prosedürü bilgileri; ana algoritmadan ayrı gösterilir.</p></div></div><div class="protocol-keypoint-grid case-reference-grid">${c.referenceGroups.map(group=>`<article class="protocol-keypoint-card${group.wide?' wide':''}"><h4>${esc(group.title)}</h4><div class="protocol-keypoint-list">${(group.items||[]).map(([key,label])=>`<div class="protocol-keypoint-row${String(key).length>4?' long-key':''}"><b>${esc(key)}</b><span>${esc(label)}</span></div>`).join('')}</div></article>`).join('')}</div></section>`;
 }
-function renderSource(c){const s=c.source;const codes=s.algorithmCodes?.length?s.algorithmCodes.join(' + '):'Sayfa referansı';return `<section class="detail-section source-section subdued-section" id="source"><div class="detail-heading"><span class="tiny-icon">§</span><div><h3>Kaynak izi</h3><p>Bu kartın hangi resmî sürüme dayandığını gösterir.</p></div></div><div class="source-grid"><div><span>Belge</span><strong>${esc(s.documentId)}</strong></div><div><span>Kod</span><strong>${esc(codes)}</strong></div><div><span>PDF sayfa</span><strong>${esc(s.page)}</strong></div><div><span>İnceleme</span><strong>${esc(s.reviewedAt)}</strong></div></div><div class="source-actions"><a href="${esc(s.officialPageUrl)}" target="_blank" rel="noopener">Resmî sayfa ↗</a><a href="${esc(s.officialPdfUrl)}" target="_blank" rel="noopener">Ek‑2 PDF ↗</a></div><p class="source-disclaimer">Çevrimdışıyken vaka içeriği kullanılabilir; resmî dış bağlantılar internet gerektirebilir. Resmî belge her zaman son referanstır. Ek‑2, akış şemalarının bağlayıcı ve kesin talimat niteliğinde olmadığını; somut olayda mesleki bilgi, deneyim, klinik değerlendirme ve yürürlükteki mevzuatın gözetilmesi gerektiğini belirtir.</p></section>`}
+function renderSource(c){const s=c.source;const codes=s.algorithmCodes?.length?s.algorithmCodes.join(' + '):'Sayfa referansı';return `<section class="detail-section source-section subdued-section" id="source"><div class="detail-heading"><span class="tiny-icon">§</span><div><h3>Kaynak izi</h3><p>Bu kartın hangi resmî sürüme dayandığını gösterir.</p></div></div><div class="source-grid"><div><span>Belge</span><strong>${esc(s.documentId)}</strong></div><div><span>Kod</span><strong>${esc(codes)}</strong></div><div><span>PDF sayfa</span><strong>${esc(s.page)}</strong></div><div><span>İnceleme</span><strong>${esc(s.reviewedAt)}</strong></div></div><div class="source-actions"><a href="${esc($('#officialPage').href)}" target="_blank" rel="noopener">Bakanlık duyurusu ↗</a><a href="${esc(s.officialPdfUrl)}" target="_blank" rel="noopener">Ek‑2 PDF ↗</a></div><p class="source-disclaimer">Çevrimdışıyken vaka içeriği kullanılabilir; resmî dış bağlantılar internet gerektirebilir. Resmî belge her zaman son referanstır. Ek‑2, akış şemalarının bağlayıcı ve kesin talimat niteliğinde olmadığını; somut olayda mesleki bilgi, deneyim, klinik değerlendirme ve yürürlükteki mevzuatın gözetilmesi gerektiğini belirtir.</p></section>`}
 function openCase(id,{browserHistory=true}={}){
   const c=CASES.find(x=>x.id===id&&x.population===state.population);if(!c)return;
   if(browserHistory)state.returnFocus={type:'case',id};
   if(browserHistory)pushDetailHistory('case',id);
   state.current=id;state.returnScrollY=scrollY;state.returnNav=state.nav;addRecent(id);renderShortcuts();const fav=state.favorites.has(id);
   const jumps=[['critical-actions','İlk adımlar','critical'],['algorithm','Algoritma',''],...(c.severity?[['severity','Klinik ayrım','']]:[]),['red-flags','Acil uyarılar','critical'],...(!c.decisionIntegrated?[['decision','Karar','']]:[]),...(c.referenceGroups?.length?[['reference-points','Anahtar','']]:[]),...(c.meds?.length?[['medications','İlaçlar','']]:[]),['source','Kaynak','']];
-  el.detail.innerHTML=`<header class="detail-top"><div class="workspace-brand"><span class="workspace-logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h5l3-7 4 14 3-7h5"/></svg></span><span><b>saha112</b><small>KLİNİK REHBER • V3.1.0</small></span><button class="workspace-theme" type="button" data-action="detail-theme" aria-label="Tema değiştir"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></button></div><div class="detail-bar"><button type="button" class="back-btn" data-action="back" aria-label="Geri"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6"/></svg></button><div class="detail-title"><div class="kicker">${esc(popMeta(c.population).label.toUpperCase())} • ${esc(c.category.toUpperCase())}</div><h2>${esc(c.title)}</h2></div><button type="button" class="fav-btn ${fav?'active':''}" data-action="favorite" aria-label="${fav?'Favorilerden çıkar':'Favorilere ekle'}" aria-pressed="${fav}">${fav?'★':'☆'}</button></div><div class="source-ribbon"><span>§</span><span>${esc(c.code)} • PDF s.${esc(c.page)}</span></div><nav class="detail-jumps" aria-label="Klinik bölümler">${detailModeSwitch()}${jumps.map(j=>`<button type="button" class="jump-chip ${j[2]}" data-jump="${j[0]}">${j[1]}</button>`).join('')}</nav></header>
+  el.detail.innerHTML=`<header class="detail-top"><div class="workspace-brand"><span class="workspace-logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13H7L9.5 5 13 19 16 10 18 13H22"/></svg></span><span><b>saha112</b><small>EĞİTİM REHBERİ • V3.1.0</small></span><button class="workspace-theme" type="button" data-action="detail-theme" aria-label="Tema değiştir"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 7.5a4.5 4.5 0 1 0 .01 0M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></button></div><div class="detail-bar"><button type="button" class="back-btn" data-action="back" aria-label="Geri"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 4.5 8 12l7.5 7.5"/></svg></button><div class="detail-title"><div class="kicker">${esc(popMeta(c.population).label.toUpperCase())} • ${esc(c.category.toUpperCase())}</div><h2>${esc(c.title)}</h2></div><button type="button" class="fav-btn ${fav?'active':''}" data-action="favorite" aria-label="${fav?'Favorilerden çıkar':'Favorilere ekle'}" aria-pressed="${fav}">${fav?'★':'☆'}</button></div><div class="source-ribbon"><span>§</span><span>${esc(c.code)} • PDF s.${esc(c.page)}</span></div><nav class="detail-jumps" aria-label="Klinik bölümler">${detailModeSwitch()}${jumps.map(j=>`<button type="button" class="jump-chip ${j[2]}" data-jump="${j[0]}">${j[1]}</button>`).join('')}</nav></header>
   ${modeContextBanner()}
   <div class="detail-body" data-tone="${CATEGORY_TONES[c.category]||'sky'}" style="${caseStyle(c)}">
-    <section class="first30-card" id="critical-actions"><div class="first30-head"><span aria-hidden="true">01</span><div><strong>İlk Kritik Adımlar</strong><p>Önce bunları gör; ardından algoritma ve karar ayrıntısına ilerle.</p></div></div><ol>${c.criticalActions.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></section>
+    <section class="first30-card" id="critical-actions"><div class="first30-head"><span aria-hidden="true">01</span><div><strong>İlk Kritik Adımlar</strong><p>Özet adımları kaynak şemayla karşılaştır.</p></div></div><ol>${c.criticalActions.map(x=>`<li>${esc(studyText(c,x))}</li>`).join('')}</ol>${c.id==='head-trauma'?'<p class="study-note">Ek-2 Y-40, tam 60 ve 300 mg/dL değerleri için bir dal belirtmiyor.</p>':''}</section>
     <section class="case-summary workspace-overview"><div class="overview-icon">${categoryIcon(c.category)}</div><div><span class="case-category">${esc(c.category)} • VAKA ÖZETİ</span><p>${esc(c.summary)}</p></div></section>
     <section class="detail-section emphasis" id="algorithm"><div class="detail-heading"><span class="tiny-icon">↯</span><div><h3>Algoritma ve karar akışı</h3><p>Ortak adımları oku, ardından uygun dalı incele. Sıralamayı seri klinik yeniden değerlendirmeyle birlikte oku.</p></div></div><div class="quick-steps">${renderAlgorithmSteps(c)}</div>${renderAlgorithmNotices(c)}${renderAlgorithmBranches(c)}${renderAlgorithmAfter(c)}</section>
-    ${c.severity?`<section class="detail-section" id="severity"><div class="detail-heading"><span class="tiny-icon">3</span><div><h3>${esc(c.severityView?.title||'Klinik ayrım')}</h3><p>${esc(c.severityView?.note||'Klinik ayrımı resmî kaynakla birlikte değerlendir.')}</p></div></div><div class="severity-tabs" role="tablist" aria-label="${esc(c.severityView?.title||'Klinik ayrım')}"><button id="severity-tab-mild" type="button" role="tab" aria-selected="true" aria-controls="severityCard" tabindex="0" class="severity-tab active" data-level="mild">${esc(c.severity.mild.label)}</button><button id="severity-tab-moderate" type="button" role="tab" aria-selected="false" aria-controls="severityCard" tabindex="-1" class="severity-tab" data-level="moderate">${esc(c.severity.moderate.label)}</button><button id="severity-tab-severe" type="button" role="tab" aria-selected="false" aria-controls="severityCard" tabindex="-1" class="severity-tab" data-level="severe">${esc(c.severity.severe.label)}</button></div>${renderSeverity(c)}</section>`:''}
-    <div class="detail-columns ${c.decisionIntegrated?'single':''}"><section class="detail-section critical-section" id="red-flags"><div class="detail-heading"><span class="tiny-icon danger">!</span><div><h3>Acil Uyarı Bulguları</h3><p>Önceliği, müdahaleyi veya nakil kararını değiştirebilecek bulgular.</p></div></div><div class="red-flag-list">${c.warningFindings.map(r=>`<div class="red-flag">${esc(r)}</div>`).join('')}</div></section>${!c.decisionIntegrated?`<section class="detail-section decision-section" id="decision"><div class="detail-heading"><span class="tiny-icon">◇</span><div><h3>Karar noktası</h3><p>Şemadaki ana dallanma.</p></div></div><div class="decision-box">${renderChoiceGroup('case-decision',c.decision.q,c.decision.yes,c.decision.no)}</div></section>`:''}</div>
+    ${c.severity?`<section class="detail-section" id="severity"><div class="detail-heading"><span class="tiny-icon">3</span><div><h3>${esc(c.severityView?.title||'Klinik ayrım')}</h3><p>${esc(c.severityView?.note||'Klinik ayrımı resmî kaynakla birlikte değerlendir.')}</p></div></div>${Object.keys(c.severity).map(level=>renderSeverity(c,level)).join('')}</section>`:''}
+    <div class="detail-columns ${c.decisionIntegrated?'single':''}"><section class="detail-section critical-section" id="red-flags"><div class="detail-heading"><span class="tiny-icon danger">!</span><div><h3>Acil Uyarı Bulguları</h3><p>Önceliği, müdahaleyi veya nakil kararını değiştirebilecek bulgular.</p></div></div><div class="red-flag-list">${c.warningFindings.map(r=>`<div class="red-flag">${esc(r)}</div>`).join('')}</div></section>${!c.decisionIntegrated?`<section class="detail-section decision-section" id="decision"><div class="detail-heading"><span class="tiny-icon">◇</span><div><h3>Dalları karşılaştır</h3><p>Şemadaki ana dallanma.</p></div></div><div class="decision-box">${renderChoiceGroup(c.decision.q,c.decision.yes,c.decision.no)}</div></section>`:''}</div>
     ${renderReferenceGroups(c)}${renderMeds(c)}${renderSource(c)}
   </div>`;
-  el.main.classList.add('hidden');el.detail.classList.remove('hidden');el.shell.classList.add('detail-open');initializeFlowViews({restore:!browserHistory});scrollTo(0,0);applyDensity();requestAnimationFrame(()=>{el.detail.querySelector('.back-btn')?.focus({preventScroll:true});scheduleDetailJumpUpdate()});
+  el.main.classList.add('hidden');el.detail.classList.remove('hidden');el.shell.classList.add('detail-open');scrollTo(0,0);applyDensity();requestAnimationFrame(()=>{el.detail.querySelector('.back-btn')?.focus({preventScroll:true});scheduleDetailJumpUpdate()});
 }
 function closeCase({skipHistory=false}={}){
   const shouldPop=!skipHistory&&Boolean(window.history.state?.saha112Detail);
@@ -523,7 +423,24 @@ addEventListener('popstate',e=>{
 
 const sourceBtn=$('#sourceBtn');
 let sourceReturnFocus=null;
-function sourceFocusable(){return [...el.source.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(node=>!node.hidden)}
+// Keep the historical clinical snapshot intact. Read bundled documents as plain text.
+document.querySelectorAll('.source-doc').forEach(section=>{
+  const output=section.querySelector('pre');
+  section.addEventListener('toggle',async()=>{
+    if(!section.open || section.dataset.loaded || section.dataset.loading)return;
+    section.dataset.loading='true';
+    output.textContent='Yükleniyor…';
+    try{
+      const response=await fetch('./'+section.dataset.file);
+      if(!response.ok || response.headers.get('content-type')?.includes('text/html'))throw Error();
+      output.textContent=await response.text();
+      section.dataset.loaded='true';
+    }catch{
+      output.textContent='Belge açılamadı. İnternet bağlantınızı kontrol edip bölümü kapatıp yeniden açın.';
+    }finally{delete section.dataset.loading}
+  });
+});
+function sourceFocusable(){return [...el.source.querySelectorAll('button:not([disabled]),a[href],summary,input:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(node=>!node.hidden && node.getClientRects().length)}
 function openSourceSheet(){
   if(!el.source.classList.contains('hidden'))return;
   sourceReturnFocus=document.activeElement;
@@ -543,7 +460,6 @@ function closeSourceSheet({fromHistory=false}={}){
 }
 
 document.addEventListener('click',e=>{
-  if(handleFlowClick(e))return;
   const densityToggle=e.target.closest('[data-density-toggle]');if(densityToggle){toggleDensity();return}
   const protocolOpen=e.target.closest('[data-protocol-open]');if(protocolOpen){openProtocol(protocolOpen.dataset.protocolOpen,{history:state.current?.startsWith('protocol:')?'push':'root'});return}
   const protocolAction=e.target.closest('[data-protocol-action]')?.dataset.protocolAction;if(protocolAction==='cases'){showCaseLibraryFromProtocol();return}
@@ -552,7 +468,6 @@ document.addEventListener('click',e=>{
   const categoryOpen=e.target.closest('[data-category-open]');if(categoryOpen){showCases(categoryOpen.dataset.categoryOpen);return}
   const filter=e.target.closest('[data-filter]');if(filter){state.category=filter.dataset.filter;renderFilters();renderCases();requestAnimationFrame(()=>[...el.filters.querySelectorAll('[data-filter]')].find(b=>b.dataset.filter===state.category)?.focus({preventScroll:true}));return}
   const jump=e.target.closest('[data-jump]');if(jump){const target=document.getElementById(jump.dataset.jump);if(target&&target.getClientRects().length){const headerH=el.detail.querySelector('.detail-top')?.getBoundingClientRect().height||0;const top=Math.max(0,target.getBoundingClientRect().top+scrollY-headerH-8);scrollTo({top,behavior:scrollBehavior()});jump.classList.add('active-section')}return}
-  const level=e.target.closest('[data-level]');if(level&&state.current){$$('.severity-tab').forEach(b=>{const active=b===level;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active));b.tabIndex=active?0:-1});const c=CASES.find(x=>x.id===state.current);$('#severityCard').outerHTML=renderSeverity(c,level.dataset.level);return}
   const action=e.target.closest('[data-action]')?.dataset.action;
   if(action==='show-all'){showCases();return}
   if(action==='clear-recents'){state.recent=[];localStorage.removeItem(STORAGE.recent);renderShortcuts();return}
@@ -568,10 +483,6 @@ el.search.addEventListener('input',e=>{state.query=e.target.value;if(state.nav==
 sourceBtn?.addEventListener('click',openSourceSheet);
 el.themeToggle.addEventListener('click',toggleTheme);el.fieldToggle.addEventListener('click',toggleDensity);
 addEventListener('keydown',e=>{
-  const severityTab=e.target.closest?.('.severity-tab');
-  if(severityTab&&['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){
-    const tabs=$$('.severity-tab');if(tabs.length){e.preventDefault();const current=tabs.indexOf(severityTab);let next=current;if(e.key==='ArrowLeft')next=(current-1+tabs.length)%tabs.length;else if(e.key==='ArrowRight')next=(current+1)%tabs.length;else if(e.key==='Home')next=0;else if(e.key==='End')next=tabs.length-1;tabs[next]?.focus();tabs[next]?.click()}return;
-  }
   const sourceOpen=!el.source.classList.contains('hidden');
   if(sourceOpen&&e.key==='Tab'){
     const focusable=sourceFocusable();if(!focusable.length)return;
