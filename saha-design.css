@@ -185,3 +185,5 @@ html[data-density="compact"] #detailView #medications{order:50}
 .study-map>summary{cursor:pointer;color:var(--text);background:var(--soft);font-weight:700;padding:13px;border-radius:12px;margin-bottom:10px}
 .study-map>summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .study-note,.severity-card+.severity-card{margin-top:12px}
+/* Remove collapsed answers from layout even when the browser retains their geometry. */
+.study-map:not([open]) > :not(summary){display:none!important}

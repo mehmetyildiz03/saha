@@ -50,9 +50,9 @@ async function verifyStudyFlow(page,label){
       check(nodes.length && nodes.every(visible),'not all alternatives visible');
       const toggle=map.querySelector('summary');
       toggle.click();
-      check(nodes.every(n=>!visible(n)),'study collapse failed');
+      check(!map.open && nodes.every(n=>!visible(n)),'study collapse failed');
       toggle.click();
-      check(nodes.every(visible),'study expand failed');
+      check(map.open && nodes.every(visible),'study expand failed');
     }
     return {errors,branches,choices};
   });
